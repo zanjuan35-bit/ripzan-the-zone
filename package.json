@@ -1,0 +1,19 @@
+{
+  "name": "song-wars-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The Zone — head-to-head music competition website and Discord bot",
+  "engines": {"node": ">=22.5.0"},
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "bot": "npm run start --prefix discord",
+    "db:migrate": "node server/scripts/migrate-sqlite-to-postgres.mjs",
+    "uploads:migrate": "node server/scripts/migrate-uploads-to-r2.mjs",
+    "deploy:check": "npm run build && npm test",
+    "setup": "npm install && npm install --prefix client && npm install --prefix server && npm install --prefix discord",
+    "test": "npm run test --prefix server"
+  },
+  "devDependencies": {"concurrently": "^9.1.2"}
+}

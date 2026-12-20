@@ -1,0 +1,53 @@
+# Optional Render Blueprint for the API service.
+# Secrets are marked sync:false — set them in the Render dashboard after deploy.
+databases: []
+
+services:
+  - type: web
+    name: ripzan-zone-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install --prefix server
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: DB_SSLMODE
+        value: require
+      - key: MAX_UPLOAD_MB
+        value: "25"
+      - key: UPLOAD_DIR
+        value: /tmp/ripzan-uploads
+      - key: R2_REGION
+        value: auto
+      - key: ADMIN_NAME
+        value: Zone Admin
+      # Set these in Render (do not commit real values):
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: BOT_API_TOKEN
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
